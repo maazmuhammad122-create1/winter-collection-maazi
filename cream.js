@@ -66,5 +66,12 @@
   const w=document.getElementById("waBtn");
   if(w&&!document.querySelector(".fab")){const a=document.createElement("a");a.className="fab";a.href=w.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","WhatsApp");a.innerHTML=w.innerHTML;document.body.appendChild(a)}
 
+  /* texts left over from the old advance design (sections.js) */
+  const fixStats=()=>{const s=document.getElementById("stt");if(!s||!/ADVANCE ONLY/.test(s.textContent))return;
+    [...s.children].forEach(d=>{if(/ADVANCE ONLY/.test(d.textContent))d.innerHTML="<b>COD</b><span>CASH ON DELIVERY</span>"})};
+  const sEl=document.getElementById("stt");if(sEl)new MutationObserver(fixStats).observe(sEl,{childList:true});fixStats();
+  const ez=[...document.querySelectorAll("#why .wy div")].find(d=>/Easy Payment/.test(d.textContent));
+  if(ez){const h=ez.querySelector("h3"),q=ez.querySelector("p");if(h)h.textContent="Cash on Delivery";if(q)q.textContent="Pay in cash when your parcel arrives."}
+
   list();drawCart();
 })();
