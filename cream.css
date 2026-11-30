@@ -1,0 +1,63 @@
+/* Maazi — cream theme (load AFTER redesign.css). Only index.html uses it. */
+:root{--bg:#f7f3ee;--sand:#e6d8c6;--ink:#141414;--mut:#7a6f66;--line:#e4dcd2;--card:#fff;--gold:#141414;--brown:#141414;--btnbg:#141414;--btnfg:#fff;--green:#fff}
+html body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+/* top bar + header */
+html body .promo{display:none}
+html body header{background:var(--bg);border-bottom:1px solid var(--line)}
+html body .menu{display:none!important}
+html body .brand img.emb{display:none}
+html body .bt span{background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+html body .bt .w1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(26px,7vw,36px);letter-spacing:0}
+html body .bt .w2{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);-webkit-text-fill-color:var(--mut);padding:0;margin-top:8px}
+html body .ic{color:var(--ink)}
+html body .ic em{background:#141414;color:#fff}
+/* categories: sidebar -> top row */
+html body .wrap{display:block;max-width:1100px}
+html body aside#side{position:static;transform:none;width:auto;background:none;border:0;padding:0 18px;z-index:auto}
+html body aside#side h3{display:none}
+html body #cats{display:flex;gap:28px;overflow-x:auto;padding:14px 0 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+html body .cat{width:auto;flex:none;padding:4px 0;background:none;border-radius:0;font-size:17px;color:var(--mut);font-weight:400}
+html body .cat.on{background:none;color:var(--ink);font-weight:500}
+html body .cat small{display:none}
+/* hero */
+html body .hero{background:var(--sand);border:0;border-radius:20px;grid-template-columns:1fr;margin:22px 18px 0;padding:36px 24px}
+html body .logohero{display:none}
+html body h1{font-style:normal;font-weight:500}
+html body .hero p{color:#4b4239}
+html body .cta,html body .primary,html body .gold,html body .line2,html body .order{border-radius:999px}
+html body .order.fill{background:#141414;color:#fff}
+/* filters */
+html body h2{font-weight:500}
+html body .fbtn{background:#fff;border:1px solid var(--line);border-radius:999px}
+html body .filters{background:#fff;border:1px solid var(--line)}
+html body .chip{background:#fff;border-radius:999px;color:var(--ink)}
+html body .chip.on{background:#141414;color:#fff;border-color:#141414}
+html body select,html body input[type=text],html body input[type=tel],html body textarea{background:#fff;border-radius:10px}
+/* product cards */
+html body .grid{gap:26px 14px}
+html body .slider{aspect-ratio:1/1.1;border-radius:18px;background:var(--sand)}
+html body .badge{background:#5a4a3c;color:#fff;font-weight:600;letter-spacing:.04em;padding:7px 14px;border-radius:999px;top:14px;left:14px}
+html body .badge.w{background:#fff;color:#141414}
+html body .meta{display:flex;justify-content:space-between;gap:8px;margin-top:14px;cursor:pointer}
+html body .meta .ct{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+html body .meta .pn{font-size:21px;margin:4px 0 0;line-height:1.2}
+html body .meta .price{text-align:right;color:var(--ink);font-size:15px;white-space:nowrap}
+html body .meta .price s{display:block;margin:0}
+html body .cdots{display:flex;gap:6px;margin-top:8px}
+html body .cdots i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+/* footer */
+html body footer{background:#141414;color:#ccc;border:0;margin-top:50px}
+html body footer::before{content:"Winter Collection by Maazi";display:block;font:500 28px "Cormorant Garamond",serif;color:#fff;margin-bottom:10px}
+html body .flogo{display:none}
+html body .social a{border-color:#555;color:#ddd}
+html body .social a:hover{background:#fff;color:#141414}
+/* whatsapp floating button */
+.fab{position:fixed;right:16px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:30}
+.fab svg{width:30px;height:30px;fill:#fff!important;stroke:none!important}
+/* product page (pdp.js) */
+#pp.pdp .save{background:#141414;color:#fff;border:0;border-radius:8px}
+#pp.pdp details p,#pp.pdp .rev{color:#4b4239}
+#pp.pdp .pbar{background:#fff}
+#pp.pdp .stars,#pp.pdp .pr b,#pp.pdp .bk{color:#141414}
+#pp.pdp .rc{background:#fff}
+#pp.pdp .rc .t b{color:#141414}
