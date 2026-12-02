@@ -98,7 +98,7 @@
 
   /* hero like the reference site */
   const hero=document.querySelector(".hero");
-  if(hero){hero.onclick=null;hero.innerHTML='<div class="hx"><small>Winter 2026</small><h1>Warmth, tailored for Pakistani winters</h1><p>Puffers, wool coats, knits and shawls in black, white and beige \u2014 made to layer from Lahore mornings to Murree nights.</p><div class="hb"><a class="hbtn" href="#shopTop">Order Now</a><a class="hbtn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877?text='+encodeURIComponent("Assalam o Alaikum! I would like to place an order.")+'">Order on WhatsApp</a></div></div><div class="hph" id="hph"></div>'}
+  if(hero){hero.onclick=null;hero.innerHTML='<div class="hx"><small>Winter 2026</small><h1>Warmth, tailored for Pakistani winters</h1><p>Puffers, wool coats, knits and shawls in black, white and beige \u2014 made to layer from Lahore mornings to Murree nights.</p><div class="hb"><a class="hbtn" href="#shopTop">Order Now \u2192</a><a class="hbtn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877?text='+encodeURIComponent("Assalam o Alaikum! I would like to place an order.")+'">Order on WhatsApp</a></div></div><div class="hph" id="hph"></div>'}
 
   /* shop bar: search + sort on one row, count under the title */
   const bar=document.querySelector(".bar"),so=document.getElementById("sort"),cn=document.getElementById("count");
