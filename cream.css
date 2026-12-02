@@ -106,7 +106,7 @@ html body #cartBtn{display:inline-block!important}
 html body #toast{bottom:22px}
 
 /* ===== match winter-collection-maazi.netlify.app: hide the extras (code stays, nothing deleted) ===== */
-html body .tn,html body .tno,html body #waBtn,html body #trackBtn,html body #wishBtn,html body .qt,html body .stt,html body #why,html body #reviews,html body #upd,html body #cbn,html body .fbtn,html body .filters,html body footer .fc,html body footer .flogo,html body footer .ftag,html body footer .social,html body footer .copy,html body #grid .wh{display:none!important}
+html body .tno,html body #waBtn,html body #trackBtn,html body #wishBtn,html body .qt,html body .stt,html body #why,html body #reviews,html body #upd,html body #cbn,html body .fbtn,html body .filters,html body footer .fc,html body footer .flogo,html body footer .ftag,html body footer .social,html body footer .copy,html body #grid .wh{display:none!important}
 html body #pp.pdp .rl,html body #pp.pdp .pbar,html body #pp.pdp .rvd,html body #pp.pdp a.line2,html body #pp.pdp .trust div:nth-child(n+4){display:none!important}
 /* hero */
 html body .hx h1{font-size:clamp(34px,6vw,52px);line-height:1.08}
@@ -126,3 +126,35 @@ html body .rf .cp{text-align:center;color:#888;font-size:13px;border-top:1px sol
 
 /* description icons */
 html body .ei{width:18px;height:18px;vertical-align:-4px;margin-right:8px;fill:none;stroke:#141414;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* top menu like the reference (desktop) */
+html body .tn{margin-left:24px}
+html body .tn a{font-size:14px}
+html body aside#side{max-width:1100px;margin:14px auto 0}
+html body .hx p{font-family:Inter,sans-serif;font-size:16px;font-weight:400;line-height:1.6;max-width:480px;margin:14px 0 0}
+html body .eb{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+/* extra home sections */
+html body .hs{max-width:1100px;margin:0 auto;padding:44px 18px 0}
+html body .shd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+html body .shd small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+html body .shd h2{font-size:clamp(28px,5vw,36px);margin:4px 0 0}
+html body .shd a{font-size:14px;color:var(--ink);text-decoration:underline}
+html body .hn{color:var(--mut);margin:-6px 0 18px}
+html body .hs .grid{padding:0}
+html body #sale{padding-top:44px}
+html body #sale .sb{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;text-align:left;padding:28px}
+html body #sale .sb small{font-size:12px;letter-spacing:.2em}
+html body #sale .sb h2{margin:6px 0}
+html body #sale .sb p{margin:6px 0 18px;color:#4b4239}
+html body .sbi{display:flex;gap:10px}
+html body .sbi button{flex:1;padding:0;border:0;background:none;border-radius:14px;overflow:hidden}
+html body .sbi img{width:100%;aspect-ratio:1/1.1;object-fit:cover;display:block}
+@media(min-width:760px){html body #sale .sb{grid-template-columns:1fr 1fr}}
+/* trust strip */
+html body .tr{display:grid;grid-template-columns:1fr;gap:14px;max-width:1100px;margin:44px auto 0;padding:0 18px}
+html body .tr div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+html body .tr b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:500}
+html body .tr p{color:var(--mut);font-size:14px;margin-top:4px}
+@media(min-width:760px){html body .tr{grid-template-columns:repeat(3,1fr)}}
+html body .rf .fd{color:#aaa;font-size:14px;line-height:1.6;max-width:420px;margin-bottom:6px}
+html body #pp.pdp .trust{grid-template-columns:1fr}
