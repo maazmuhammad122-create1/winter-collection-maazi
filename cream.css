@@ -187,3 +187,41 @@ html body .tr svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor
 html body .card .slider{aspect-ratio:3/4}
 html body .card .slide img{object-position:center top}
 html body .shd a{color:#141414!important}
+
+/* ===== hero: text on the left, picture on the right (like the reference) ===== */
+html body .hero{background:linear-gradient(90deg,rgba(11,10,8,.94) 0%,rgba(11,10,8,.65) 45%,rgba(11,10,8,0) 72%),url(assets/hero-bg.jpg) right center/auto 100% no-repeat,#0b0a08;align-items:flex-end}
+html body .hx{max-width:520px}
+html body .hbtn{display:inline-block;font-weight:500;font-size:15px}
+
+/* ===== no sideways scrolling, so phones never zoom out to a "laptop" view ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video{max-width:100%}
+html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:801px){html body .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== phone layout: app-like, 2 columns, big tap targets ===== */
+@media(max-width:800px){
+  html body header{padding:10px 14px}
+  html body .bt .w1{font-size:26px}
+  html body aside#side{padding:0 14px;margin:10px 0 0}
+  html body #cats{gap:22px;padding:10px 0}
+  html body .hero{width:calc(100% - 24px);margin:12px auto 0;min-height:560px;padding:20px 18px;background:linear-gradient(180deg,rgba(11,10,8,0) 28%,rgba(11,10,8,.94) 78%),url(assets/hero-bg.jpg) center top/100% auto no-repeat,#0b0a08}
+  html body .hx{max-width:100%}
+  html body .hx h1{font-size:34px}
+  html body .hb{gap:10px}
+  html body .hb .hbtn{flex:1 1 auto;text-align:center;padding:13px 16px}
+  html body main{padding:16px 14px}
+  html body .hs{padding:32px 14px 0}
+  html body .grid{gap:20px 12px}
+  html body .meta{flex-direction:column;gap:4px}
+  html body .meta .price{text-align:left}
+  html body .meta .pn{font-size:18px}
+  html body .bar{flex-wrap:nowrap}
+  html body .bar select{width:118px}
+  html body .tr{padding:0 14px;margin-top:32px}
+  html body footer{padding:36px 18px 24px}
+  html body .rg{grid-template-columns:1fr 1fr;gap:26px 18px}
+  html body .rg>div:first-child{grid-column:1/-1}
+  html body .fab{right:14px;bottom:18px}
+}
