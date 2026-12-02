@@ -6,6 +6,15 @@
   const sums=()=>{let sub=0,T=0;st.cart.forEach(l=>{const f=findV(l.vid);if(f){T+=f.p.price*l.q;sub+=(f.p.old>f.p.price?f.p.old:f.p.price)*l.q}});const del=FEE;return{sub,T,disc:sub-T,del,tot:T+del}};
 
   const pic=(p,k,first)=>p.imgs.length?`<img src="${esc(p.imgs[k])}" alt="${esc(p.name)}" ${first?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" draggable="false">`:`<div class="ph">Photo coming soon</div>`;
+  /* description: turn emoji into real line icons */
+  const SV={crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',jacket:'<path d="M8 4l-5 3 1 6 3-.5V20h10v-7.5l3 .5 1-6-5-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/>',palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',yarn:'<circle cx="12" cy="12" r="8"/><path d="M5 9c4 2 10 2 14 0M5 15c4-2 10-2 14 0M9 4.5c2 4 2 11 0 15"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',check:'<path d="M5 12l5 5 9-10"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
+  const EM={"1f451":"crown","1f3f0":"crown","2728":"sparkle","1f9e5":"jacket","1f455":"jacket","1f3a8":"palette","2744":"snow","1f9f6":"yarn","1f4b0":"tag","1f3f7":"tag","1f4b5":"tag","1f69a":"truck","1f4e6":"truck","1f4f2":"phone","1f4f1":"phone","260e":"phone","1f4de":"phone","2705":"check","2714":"check","2b50":"star","1f31f":"star"};
+  const icons=root=>root.querySelectorAll("details:not(.rvd) p").forEach(p=>{
+    if(p.dataset.ei)return;p.dataset.ei="1";
+    const re=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu,t=p.textContent;
+    if(!re.test(t))return;
+    p.innerHTML=esc(t).replace(/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu,m=>{const n=EM[m.codePointAt(0).toString(16)];return n?'<svg class="ei" viewBox="0 0 24 24" aria-hidden="true">'+SV[n]+'</svg>':""})});
+
   /* product card */
   window.card=function(p){
     const n=Math.max(1,p.imgs.length),i=Math.min(st.pos[p.id]||0,n-1),s=stockOf(p),
@@ -40,18 +49,18 @@
     if(!st.cart.length)return toast("Your cart is empty");
     if(!nm||!ph||!ct||!ad)return toast("Fill in all delivery details");
     const b=$("place");b.disabled=true;b.textContent="Please wait...";
-    try{const S=sums(),lines=st.cart.map(l=>{const f=findV(l.vid);return f?f.p.name+" ("+vlabel(f.v)+") x "+l.q:""}).filter(Boolean),fd=new FormData();
+    try{const S=sums(),items=st.cart.map(l=>{const f=findV(l.vid);return f?{name:f.p.name,v:vlabel(f.v),q:l.q,price:f.p.price,img:(f.p.imgs&&f.p.imgs[0])||""}:null}).filter(Boolean),fd=new FormData();
       fd.append("customer_name",nm);fd.append("phone",ph);fd.append("city",ct);fd.append("address",ad);fd.append("payment_method","COD");fd.append("advance_amount","0");
       fd.append("items",JSON.stringify(st.cart.map(l=>({variant_id:String(l.vid),qty:l.q}))));
       const r=await fetch(FN,{method:"POST",headers:{apikey:KEY},body:fd});let j;
       try{j=await r.json()}catch{throw new Error("Server ka response samajh nahi aaya.")}
       if(!r.ok||!j.success)throw new Error(j.error||"Order submit nahi hua.");
-      st.cart=[];saveCart();drawCart();done(j.order_number,{nm,ph,ct,ad,lines,S});load();
+      st.cart=[];saveCart();drawCart();done(j.order_number,{nm,ph,ct,ad,items,S});load();
     }catch(e){toast(e.message||"Order submit nahi hua.");b.disabled=false;b.textContent="Place order"}
   };
 
   window.done=function(no,i){
-    const msg="Hello Maazi, I placed order "+no+".\nName: "+i.nm+"\nPhone: "+i.ph+"\nCity: "+i.ct+"\nAddress: "+i.ad+"\nItems: "+i.lines.join(", ")+"\nTotal (Cash on Delivery): "+rs(i.S.tot);
+    const msg=["Hello Maazi, I placed order "+no+".","Name: "+i.nm,"Phone: "+i.ph,"City: "+i.ct,"Address: "+i.ad,"","Items:"].concat(i.items.map((x,n)=>(n+1)+") "+x.name+" - "+x.v+" x "+x.q+" - "+rs(x.price*x.q)+(x.img?"\nPhoto: "+x.img:"")),["","Items total: "+rs(i.S.T),"Delivery: "+rs(i.S.del),"Total (Cash on Delivery): "+rs(i.S.tot)]).join("\n");
     $("cp").innerHTML=`<button class="x" aria-label="Close">×</button><h2>Order placed</h2><p style="margin:10px 0">Your order number is <b>${esc(no)}</b>. Keep it to track your delivery.</p><div class="pay"><b>Cash on Delivery</b><p>Pay <b>${rs(i.S.tot)}</b> in cash when your parcel arrives.</p></div><a class="primary" target="_blank" rel="noopener noreferrer" href="${wa(msg)}">Send order on WhatsApp</a><button class="primary ghost" id="tr">Track this order</button>`;
     $("cp").querySelector(".x").onclick=()=>$("cov").classList.remove("show");$("tr").onclick=()=>{$("cov").classList.remove("show");track(no)};
   };
@@ -59,7 +68,7 @@
   /* texts: footer, product-page trust box */
   const ft=document.querySelector(".ftag");if(ft)ft.textContent="Cash on Delivery · Delivery PKR 250";
   const pp=document.getElementById("pp");
-  if(pp)new MutationObserver(()=>{const t=pp.querySelectorAll(".trust div");
+  if(pp)new MutationObserver(()=>{icons(pp);const t=pp.querySelectorAll(".trust div");
     if(t.length>2&&!/Size exchange/.test(t[2].textContent)){t[0].innerHTML="<b>Cash on Delivery</b>Across Pakistan";t[1].innerHTML="<b>Delivery in 3\u20135 working days</b>Delivery PKR 250";t[2].innerHTML="<b>Size exchange</b>Available via WhatsApp"}
   }).observe(pp,{childList:true,subtree:true});
 
