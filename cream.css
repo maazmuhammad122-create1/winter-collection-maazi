@@ -97,4 +97,29 @@ html body #pp.pdp .rc{background:#fff}
 /* whatsapp floating button */
 .fab{position:fixed;right:16px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:30}
 .fab svg{width:30px;height:30px;fill:#fff!important;stroke:none!important}
-@media(max-width:800px){.fab{bottom:90px}}
+
+
+/* no bottom bar (reference site has none): cart icon stays in the header */
+html body #bnav{display:none!important}
+html body{padding-bottom:0}
+html body #cartBtn{display:inline-block!important}
+html body #toast{bottom:22px}
+
+/* ===== match winter-collection-maazi.netlify.app: hide the extras (code stays, nothing deleted) ===== */
+html body .tn,html body .tno,html body #waBtn,html body #trackBtn,html body #wishBtn,html body .qt,html body .stt,html body #why,html body #reviews,html body #upd,html body #cbn,html body .fbtn,html body .filters,html body footer .fc,html body footer .flogo,html body footer .ftag,html body footer .social,html body footer .copy,html body #grid .wh{display:none!important}
+html body #pp.pdp .rl,html body #pp.pdp .pbar,html body #pp.pdp .rvd,html body #pp.pdp a.line2,html body #pp.pdp .trust div:nth-child(n+4){display:none!important}
+/* hero */
+html body .hx h1{font-size:clamp(34px,6vw,52px);line-height:1.08}
+html body .hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+html body .hbtn.ghost{background:transparent;color:#fff;border:1px solid #fff}
+/* search + sort row, count */
+html body .bar{display:flex;gap:10px;margin:14px 0 22px}
+html body #sq{flex:1;min-width:0}
+html body .bar select{width:150px;flex:none}
+html body #count{display:block;margin:-12px 0 0;font-size:13px}
+/* footer columns */
+html body .rf{text-align:left;max-width:1000px;margin:0 auto}
+html body .rf h4{font-size:12px;letter-spacing:.14em;color:#888;margin:22px 0 10px;font-weight:500}
+html body .rf a{display:block;margin:8px 0;color:#ddd;font-size:14px}
+html body .rf .dl{margin-top:22px;color:#aaa;font-size:13px}
+html body .rf .cp{text-align:center;color:#888;font-size:13px;border-top:1px solid #2c2c2c;margin-top:26px;padding-top:20px}
