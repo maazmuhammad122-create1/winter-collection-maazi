@@ -69,12 +69,12 @@
   const ft=document.querySelector(".ftag");if(ft)ft.textContent="Cash on Delivery · Delivery PKR 250";
   const pp=document.getElementById("pp");
   if(pp)new MutationObserver(()=>{icons(pp);const t=pp.querySelectorAll(".trust div");
-    if(t.length>2&&!/Size exchange/.test(t[2].textContent)){t[0].innerHTML="<b>Cash on Delivery</b>Across Pakistan";t[1].innerHTML="<b>Delivery in 3\u20135 working days</b>Delivery PKR 250";t[2].innerHTML="<b>Size exchange</b>Available via WhatsApp"}
+    if(t.length>2&&!/Size exchange/.test(t[2].textContent)){t[0].innerHTML="<b>Cash on Delivery across Pakistan</b>";t[1].innerHTML="<b>Delivery in 3\u20135 working days</b>";t[2].innerHTML="<b>Size exchange available via WhatsApp</b>"}
   }).observe(pp,{childList:true,subtree:true});
 
   /* whatsapp floating button */
   const w=document.getElementById("waBtn");
-  if(w&&!document.querySelector(".fab")){const a=document.createElement("a");a.className="fab";a.href=w.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","WhatsApp");a.innerHTML=w.innerHTML;document.body.appendChild(a)}
+  if(w&&!document.querySelector(".fab")){const a=document.createElement("a");a.className="fab";a.href="https://wa.me/923189250877?text="+encodeURIComponent("Assalam o Alaikum! I have a question about Winter Collection by Maazi.");a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","WhatsApp");a.innerHTML=w.innerHTML;document.body.appendChild(a)}
 
   /* texts left over from the old advance design (sections.js) */
   const fixStats=()=>{const s=document.getElementById("stt");if(!s||!/ADVANCE ONLY/.test(s.textContent))return;
@@ -94,11 +94,11 @@
   try{const c=JSON.parse(localStorage.getItem(CK)||"null");
     if(Array.isArray(c)&&c.length&&!P.length){P=c;st.max=Math.max(1000,Math.ceil(Math.max(0,...P.map(x=>x.price))/250)*250);st.price=st.max;
       const r=$("price");r.min=0;r.max=st.max;r.step=250;r.value=st.price;$("pv").textContent=st.price}}catch(e){}
-  const L1=window.list;window.list=function(){L1();const T0=document.getElementById("title");if(T0)T0.textContent=st.cat=="All Products"?"Featured this winter":st.cat;try{if(P.length)localStorage.setItem(CK,JSON.stringify(P))}catch(e){}};
+  const L1=window.list;window.list=function(){L1();const eb=document.getElementById("eb");if(eb)eb.style.display=st.cat=="All Products"?"":"none";extras();const T0=document.getElementById("title");if(T0)T0.textContent=st.cat=="All Products"?"Featured this winter":st.cat;try{if(P.length)localStorage.setItem(CK,JSON.stringify(P))}catch(e){}};
 
   /* hero like the reference site */
   const hero=document.querySelector(".hero");
-  if(hero){hero.onclick=null;hero.innerHTML='<div class="hx"><small>WINTER COLLECTION</small><h1>Warmth, tailored for Pakistani winters</h1><div class="hb"><a class="hbtn" href="#shopTop">Order Now</a><a class="hbtn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877?text='+encodeURIComponent("Hello Maazi, I would like to place an order.")+'">Order on WhatsApp</a></div></div><div class="hph" id="hph"></div>'}
+  if(hero){hero.onclick=null;hero.innerHTML='<div class="hx"><small>Winter 2026</small><h1>Warmth, tailored for Pakistani winters</h1><p>Puffers, wool coats, knits and shawls in black, white and beige \u2014 made to layer from Lahore mornings to Murree nights.</p><div class="hb"><a class="hbtn" href="#shopTop">Order Now</a><a class="hbtn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877?text='+encodeURIComponent("Assalam o Alaikum! I would like to place an order.")+'">Order on WhatsApp</a></div></div><div class="hph" id="hph"></div>'}
 
   /* shop bar: search + sort on one row, count under the title */
   const bar=document.querySelector(".bar"),so=document.getElementById("sort"),cn=document.getElementById("count");
@@ -109,8 +109,29 @@
   const buildRf=()=>{if(!foot)return;if(!rf){rf=document.createElement("div");rf.className="rf";foot.appendChild(rf)}
     const cs=(typeof cats=="function"?cats():[]).filter(c=>c!="All Products"&&c!="Sale");
     const ig=(document.querySelector('.social a[href*="instagram"]')||{}).href||"https://www.instagram.com/winter_collection_27";
-    rf.innerHTML='<h4>SHOP</h4>'+(cs.map(c=>`<a href="#shopTop" data-fc="${esc(c)}">${esc(c)}</a>`).join("")||'<a href="#shopTop">All Products</a>')+'<h4>CONTACT</h4><a target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877">+92 318 9250877</a><a href="#" data-tr>Track your order</a><h4>FOLLOW</h4><a target="_blank" rel="noopener noreferrer" href="'+esc(ig)+'">Instagram</a><p class="dl">Cash on Delivery \u00b7 Delivery PKR 250</p><p class="cp">\u00a9 2026 Winter Collection by Maazi</p>'};
-  const cEl=document.getElementById("cats");if(cEl)new MutationObserver(buildRf).observe(cEl,{childList:true});buildRf();
+    rf.innerHTML='<p class="fd">Premium winter wear delivered across Pakistan. Cash on Delivery on every order.</p><h4>SHOP</h4>'+(cs.map(c=>`<a href="#shopTop" data-fc="${esc(c)}">${esc(c)}</a>`).join("")||'<a href="#shopTop">All Products</a>')+'<h4>CONTACT</h4><a target="_blank" rel="noopener noreferrer" href="https://wa.me/923189250877">+92 318 9250877</a><a href="#" data-tr>Track your order</a><h4>FOLLOW</h4><a target="_blank" rel="noopener noreferrer" href="'+esc(ig)+'">Instagram</a><p class="dl">Delivery: PKR 250</p><p class="cp">\u00a9 2026 Winter Collection by Maazi</p>'};
+  const buildTn=()=>{const tn=document.querySelector(".tn");if(!tn)return;const cs=(typeof cats=="function"?cats():[]).filter(c=>c!="All Products"&&c!="Sale");
+    tn.innerHTML='<a href="#shopTop" data-fc="All Products">Shop all</a>'+cs.map(c=>`<a href="#shopTop" data-fc="${esc(c)}">${esc(c)}</a>`).join("")};
+  const cEl=document.getElementById("cats");if(cEl)new MutationObserver(()=>{buildRf();buildTn()}).observe(cEl,{childList:true});buildRf();buildTn();
+
+  /* sections like the reference site: category row first, then sale, new arrivals, best sellers, limited stock, trust strip */
+  const sd=document.getElementById("side");if(sd&&hero)hero.before(sd);
+  const ttl=document.getElementById("title");
+  if(ttl&&!document.getElementById("eb")){const e=document.createElement("small");e.id="eb";e.className="eb";e.textContent="Curated";ttl.before(e)}
+  const exd=document.createElement("div");exd.id="extras";
+  const saleEl=document.getElementById("sale");if(saleEl)saleEl.after(exd);else if(foot)foot.before(exd);
+  const tr=document.createElement("section");tr.id="trust";tr.className="tr";
+  tr.innerHTML='<div><b>Cash on Delivery</b><p>Pay when your order arrives.</p></div><div><b>Nationwide delivery</b><p>Delivery PKR 250 across Pakistan.</p></div><div><b>Easy exchange</b><p>Size not right? Message us on WhatsApp.</p></div>';
+  exd.after(tr);
+  const mkSec=(id,eb,t,l,note)=>l.length?`<section class="sx hs" id="${id}"><div class="shd"><div><small>${eb}</small><h2>${t}</h2></div><a href="#shopTop" data-fc="All Products">View all</a></div>${note?`<p class="hn">${note}</p>`:""}<div class="grid">${l.map(card).join("")}</div></section>`:"";
+  const extras=()=>{
+    if(typeof P=="undefined"||!P.length)return;
+    const ni=P.slice(0,3),bs=P.slice(-3).reverse(),ls=P.filter(p=>{const n=stockOf(p);return n>0&&n<=4}).slice(0,4);
+    exd.innerHTML=mkSec("newin","Just in","New arrivals",ni)+mkSec("best","Customer favourites","Best sellers",bs)+mkSec("lim","Hurry","Limited stock \u2014 almost gone",ls,"These pieces have only a few sizes left.");
+    const sale=document.getElementById("sale"),sp=P.filter(p=>p.old>p.price);
+    if(sale&&sp.length){const m=Math.round(Math.max(...sp.map(p=>(p.old-p.price)/p.old*100))),im=sp.filter(p=>p.imgs.length).slice(0,2),sb=sale.querySelector(".sb");
+      if(sb)sb.innerHTML='<div class="sbt"><small>SPECIAL OFFER</small><h2>Season Sale \u2014 up to '+m+'% off</h2><p>Selected jackets and coats at winter-launch prices while stock lasts.</p><a href="#shopTop" data-fc="Sale">Shop the sale</a></div>'+(im.length?'<div class="sbi">'+im.map(p=>'<button type="button" data-o="'+esc(p.id)+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></button>').join("")+'</div>':"")}
+  };
 
   drawNav();list();drawCart();
 })();
