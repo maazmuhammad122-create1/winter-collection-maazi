@@ -123,3 +123,6 @@ html body .rf h4{font-size:12px;letter-spacing:.14em;color:#888;margin:22px 0 10
 html body .rf a{display:block;margin:8px 0;color:#ddd;font-size:14px}
 html body .rf .dl{margin-top:22px;color:#aaa;font-size:13px}
 html body .rf .cp{text-align:center;color:#888;font-size:13px;border-top:1px solid #2c2c2c;margin-top:26px;padding-top:20px}
+
+/* description icons */
+html body .ei{width:18px;height:18px;vertical-align:-4px;margin-right:8px;fill:none;stroke:#141414;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
